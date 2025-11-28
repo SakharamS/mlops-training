@@ -1,0 +1,64 @@
+version: 3
+
+tasks:
+  one-click-deploy:
+    desc: "Deploy the application to the cloud"
+    cmds:
+      - ./entrypoint.py 
+  
+  git-push:
+    desc: Git Add, Commit and Push with dynamic upstream
+    vars:
+      BRANCH:
+        sh: git rev-parse --abbrev-ref HEAD
+    cmds:
+      - echo "🔧 Formatting Terragrunt HCL files..."
+      - terragrunt hcl fmt
+      - git status
+      - git add .
+      - |
+        # Commit changes if there are any
+        if git diff --cached --quiet; then
+          echo "No changes to commit"
+        else
+          git commit -m "{{.CLI_ARGS}}"
+        fi
+      - |
+        # Check if remote branch exists, if so pull with rebase, otherwise skip pull
+        if git ls-remote --exit-code --heads origin {{.BRANCH}} >/dev/null 2>&1; then
+          echo "Remote branch {{.BRANCH}} exists, pulling with rebase..."
+          git pull origin {{.BRANCH}} --rebase
+        else
+          echo "Remote branch {{.BRANCH}} does not exist, skipping pull..."
+        fi
+      - git push --set-upstream origin {{.BRANCH}}
+
+  git-push-empty:
+    desc: Create and push an empty commit with dynamic upstream
+    vars:
+      BRANCH:
+        sh: git rev-parse --abbrev-ref HEAD
+      COMMIT_MSG: "{{.CLI_ARGS | default \"Empty Commit\"}}"
+    cmds:
+      - git status
+      - |
+        # Create an empty commit
+        git commit --allow-empty -m "{{.COMMIT_MSG}}"
+      - |
+        # Check if remote branch exists, if so pull with rebase, otherwise skip pull
+        if git ls-remote --exit-code --heads origin {{.BRANCH}} >/dev/null 2>&1; then
+          echo "Remote branch {{.BRANCH}} exists, pulling with rebase..."
+          git pull origin {{.BRANCH}} --rebase
+        else
+          echo "Remote branch {{.BRANCH}} does not exist, skipping pull..."
+        fi
+      - git push --set-upstream origin {{.BRANCH}}
+    
+  python-env-setup:
+    desc: Setup Python Environment
+    cmds:
+      - pip install virtualenv
+      - virtualenv -p python3.12.6 venv
+      - .\venv\Scripts\activate
+
+ 

@@ -1,0 +1,47 @@
+## pandas: Data manipulation and analysis library (DataFrames, CSV I/O, preprocessing); used to load/clean CSVs and prepare tabular datasets for training.
+pandas
+
+## numpy: Core numerical computing library for arrays, linear algebra, and math ops; used for vectorized feature engineering and numerical computations.
+numpy
+
+## scikit-learn: Classic ML algorithms, preprocessing, model selection and evaluation; used to build pipelines, train/test models, and compute metrics.
+scikit-learn
+
+## mlflow: Experiment tracking and model registry for reproducible ML workflows; used to log experiments, metrics, and register deployable models.
+mlflow
+
+## joblib: Efficient serialization and disk-backed caching; used to save/load scikit-learn models and cache expensive precompute steps.
+joblib
+
+## matplotlib: Low-level plotting library for charts and figures; used to plot training curves, confusion matrices, and custom visualizations.
+matplotlib
+
+## seaborn: Statistical data visualization built on matplotlib; used to create attractive distribution plots, pairplots, and correlation heatmaps.
+seaborn
+
+## fastapi: High-performance web framework for building APIs and model serving endpoints; used to expose model prediction endpoints and health checks.
+fastapi
+
+## uvicorn: ASGI server for running FastAPI apps; used to serve the API locally or in production (e.g., `uvicorn app:app --host 0.0.0.0`).
+uvicorn
+
+## requests: Simple HTTP client for making API calls and downloading data; used to call external services or fetch remote datasets.
+requests
+
+## xgboost: Gradient-boosted decision trees for high-performance tabular models; used for fast, accurate classification/regression on structured data.
+xgboost
+
+## lightgbm: Fast, memory-efficient gradient boosting framework; used for large-scale tabular training with lower memory and faster training.
+lightgbm
+
+## shap: Model-agnostic explanation library (SHAP values); used to compute per-feature contributions to individual model predictions for interpretability.
+shap
+
+## streamlit: Rapid prototyping framework to build interactive data apps; used to create live dashboards for model demos and results exploration.
+streamlit
+
+## scipy: Scientific computing library with optimization and statistics; used for advanced signal processing, statistical tests, and optimization routines.
+scipy
+
+## pillow: Imaging library (PIL fork) for opening, manipulating, and saving images; used to preprocess and resize images before model input.
+pillow
